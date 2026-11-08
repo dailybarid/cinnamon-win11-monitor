@@ -1,0 +1,152 @@
+{
+    "layout": {
+        "type": "layout",
+        "pages": ["general", "colors"],
+        "general": {
+            "type": "page",
+            "title": "General",
+            "sections": ["tiles-section", "sampling-section", "popup-section", "interaction-section"]
+        },
+        "colors": {
+            "type": "page",
+            "title": "Colors",
+            "sections": ["palette-section"]
+        },
+        "tiles-section": {
+            "type": "section",
+            "title": "Tiles",
+            "keys": ["show_cpu", "show_mem", "show_gpu", "show_labels", "tile_width",
+                     "label_size", "value_size"]
+        },
+        "sampling-section": {
+            "type": "section",
+            "title": "Sampling",
+            "keys": ["interval", "history_seconds"]
+        },
+        "popup-section": {
+            "type": "section",
+            "title": "Hover popup",
+            "keys": ["show_popup", "popup_procs"]
+        },
+        "interaction-section": {
+            "type": "section",
+            "title": "Click actions",
+            "keys": ["click_command", "gpu_click_command"]
+        },
+        "palette-section": {
+            "type": "section",
+            "title": "Graph colors",
+            "keys": ["cpu_color", "mem_color", "gpu0_color", "gpu1_color"]
+        }
+    },
+    "show_cpu": {
+        "type": "checkbox",
+        "default": true,
+        "description": "Show CPU graph"
+    },
+    "show_mem": {
+        "type": "checkbox",
+        "default": true,
+        "description": "Show memory graph"
+    },
+    "show_gpu": {
+        "type": "checkbox",
+        "default": true,
+        "description": "Show GPU graphs (uses nvidia-smi)"
+    },
+    "show_labels": {
+        "type": "checkbox",
+        "default": true,
+        "description": "Show tile label and current value"
+    },
+    "tile_width": {
+        "type": "spinbutton",
+        "default": 76,
+        "min": 44,
+        "max": 200,
+        "step": 2,
+        "units": "px",
+        "description": "Tile width"
+    },
+    "label_size": {
+        "type": "spinbutton",
+        "default": 9,
+        "min": 6,
+        "max": 16,
+        "step": 1,
+        "units": "px",
+        "description": "Tile title font size (CPU / MEM / GPU 0)"
+    },
+    "value_size": {
+        "type": "spinbutton",
+        "default": 10,
+        "min": 6,
+        "max": 22,
+        "step": 1,
+        "units": "px",
+        "description": "Tile value font size (the % figure)"
+    },
+    "interval": {
+        "type": "spinbutton",
+        "default": 1000,
+        "min": 500,
+        "max": 5000,
+        "step": 100,
+        "units": "ms",
+        "description": "Refresh interval"
+    },
+    "history_seconds": {
+        "type": "spinbutton",
+        "default": 60,
+        "min": 20,
+        "max": 300,
+        "step": 10,
+        "units": "s",
+        "description": "History shown in each tile"
+    },
+    "show_popup": {
+        "type": "checkbox",
+        "default": true,
+        "description": "Show detail popup on hover (middle-click pins it)"
+    },
+    "popup_procs": {
+        "type": "spinbutton",
+        "default": 5,
+        "min": 0,
+        "max": 10,
+        "step": 1,
+        "description": "Top processes listed (0 = off)"
+    },
+    "click_command": {
+        "type": "entry",
+        "default": "gnome-system-monitor",
+        "description": "Left-click on CPU / MEM opens",
+        "tooltip": "Any command line, e.g. gnome-system-monitor"
+    },
+    "gpu_click_command": {
+        "type": "entry",
+        "default": "x-terminal-emulator -e nvtop",
+        "description": "Left-click on GPU 0 / GPU 1 opens",
+        "tooltip": "Any command line, e.g. nvtop or gnome-system-monitor"
+    },
+    "cpu_color": {
+        "type": "colorchooser",
+        "default": "rgb(112,212,217)",
+        "description": "CPU"
+    },
+    "mem_color": {
+        "type": "colorchooser",
+        "default": "rgb(166,140,250)",
+        "description": "Memory"
+    },
+    "gpu0_color": {
+        "type": "colorchooser",
+        "default": "rgb(245,166,36)",
+        "description": "GPU 0"
+    },
+    "gpu1_color": {
+        "type": "colorchooser",
+        "default": "rgb(79,163,255)",
+        "description": "GPU 1"
+    }
+}

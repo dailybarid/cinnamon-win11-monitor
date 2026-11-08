@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+docs/assets/_render.html
+docs/assets/_big.png
+docs/assets/_l*.svg
+docs/assets/_l*.png
+.DS_Store

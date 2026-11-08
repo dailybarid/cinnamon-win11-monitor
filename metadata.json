@@ -1,0 +1,11 @@
+{
+    "uuid": "win11-monitor@mikl",
+    "name": "System Monitor (Windows 11 style)",
+    "description": "Pulsar-style CPU, memory and dual-GPU graphs in the Cinnamon panel, with a hover popup showing per-core load, top processes and both GPUs.",
+    "version": "1.0.0",
+    "author": "Khaled Mimoune (dailybarid)",
+    "website": "https://github.com/dailybarid/cinnamon-win11-monitor",
+    "max-instances": 2,
+    "panel-orientation-support": false,
+    "cinnamon-version": ["6.0", "6.2", "6.4", "6.6"]
+}

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="400" viewBox="0 0 1600 400">
+
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1B2028"/><stop offset="1" stop-color="#0A0C11"/>
+    </linearGradient>
+    <linearGradient id="cpu" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#9BECEF"/><stop offset="1" stop-color="#4FB6BC"/>
+    </linearGradient>
+    <linearGradient id="mem" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#C4B2FF"/><stop offset="1" stop-color="#8A6BE8"/>
+    </linearGradient>
+    <linearGradient id="gpu0" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFC46B"/><stop offset="1" stop-color="#E08D0C"/>
+    </linearGradient>
+    <linearGradient id="gpu1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8CC4FF"/><stop offset="1" stop-color="#2F83E0"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.10"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0.02"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="400" fill="#0B0D12"/>
+  <g opacity="0.55">
+    <circle cx="180" cy="60" r="360" fill="#70D4D9" opacity="0.07"/>
+    <circle cx="1450" cy="420" r="300" fill="#4FA3FF" opacity="0.06"/>
+  </g>
+  <polyline points="1180.0,229.3 1186.0,226.1 1192.0,223.1 1198.0,220.3 1204.0,217.9 1210.0,216.0 1216.0,214.7 1222.0,214.0 1228.0,214.0 1234.0,214.5 1240.0,215.5 1246.0,216.9 1252.0,218.7 1258.0,220.7 1264.0,222.7 1270.0,224.6 1276.0,226.4 1282.0,227.8 1288.0,228.8 1294.0,229.4 1300.0,229.4 1306.0,229.0 1312.0,228.1 1318.0,226.9 1324.0,225.3 1330.0,223.6 1336.0,221.8 1342.0,220.1 1348.0,218.7 1354.0,217.5 1360.0,216.9 1366.0,216.7 1372.0,217.1 1378.0,218.1 1384.0,219.6 1390.0,221.7 1396.0,224.3 1402.0,227.2 1408.0,230.2 1414.0,233.4 1420.0,236.5 1426.0,239.4 1432.0,241.9 1438.0,244.0 1444.0,245.6 1450.0,246.5 1456.0,246.8 1462.0,246.5 1468.0,245.6 1474.0,244.2 1480.0,242.4 1486.0,240.3 1492.0,238.0 1498.0,235.7 1504.0,233.5 1510.0,231.6 1516.0,230.0 1522.0,228.8 1528.0,228.2 1534.0,228.0 1540.0,228.3" fill="none" stroke="#70D4D9" stroke-opacity="0.22" stroke-width="3"/>
+  <polyline points="1180.0,229.3 1186.0,226.1 1192.0,223.1 1198.0,220.3 1204.0,217.9 1210.0,216.0 1216.0,214.7 1222.0,214.0 1228.0,214.0 1234.0,214.5 1240.0,215.5 1246.0,216.9 1252.0,218.7 1258.0,220.7 1264.0,222.7 1270.0,224.6 1276.0,226.4 1282.0,227.8 1288.0,228.8 1294.0,229.4 1300.0,229.4 1306.0,229.0 1312.0,228.1 1318.0,226.9 1324.0,225.3 1330.0,223.6 1336.0,221.8 1342.0,220.1 1348.0,218.7 1354.0,217.5 1360.0,216.9 1366.0,216.7 1372.0,217.1 1378.0,218.1 1384.0,219.6 1390.0,221.7 1396.0,224.3 1402.0,227.2 1408.0,230.2 1414.0,233.4 1420.0,236.5 1426.0,239.4 1432.0,241.9 1438.0,244.0 1444.0,245.6 1450.0,246.5 1456.0,246.8 1462.0,246.5 1468.0,245.6 1474.0,244.2 1480.0,242.4 1486.0,240.3 1492.0,238.0 1498.0,235.7 1504.0,233.5 1510.0,231.6 1516.0,230.0 1522.0,228.8 1528.0,228.2 1534.0,228.0 1540.0,228.3" fill="none" stroke="#70D4D9" stroke-opacity="0.06" stroke-width="14"/>
+<g transform="translate(100,100) scale(0.390625)"><rect width="512" height="512" rx="116" fill="url(#bg)"/><rect x="1" y="1" width="510" height="510" rx="115" fill="none" stroke="#ffffff" stroke-opacity="0.10" stroke-width="2"/><rect x="60" y="352" width="392" height="80" rx="40" fill="#05070A" stroke="#ffffff" stroke-opacity="0.09" stroke-width="2"/><rect x="60" y="352" width="392" height="40" rx="20" fill="url(#glass)"/><rect x="84" y="204" width="56" height="156" rx="28" fill="url(#cpu)"/><rect x="180" y="142" width="56" height="218" rx="28" fill="url(#mem)"/><rect x="276" y="240" width="56" height="120" rx="28" fill="url(#gpu0)"/><rect x="372" y="112" width="56" height="248" rx="28" fill="url(#gpu1)"/></g>
+  <text x="336" y="212" font-family="Ubuntu" font-size="78" font-weight="bold" fill="#F2F5F8">win11-monitor</text>
+  <text x="338" y="252" font-family="Ubuntu" font-size="27" fill="#98A2AE">Pulsar-style CPU, memory and dual-GPU graphs in your Cinnamon panel</text>
+  <rect x="336" y="268" width="164" height="40" rx="20.0" fill="#151A21" stroke="#ffffff1f" stroke-width="1"/><text x="418.0" y="295.56" font-family="Ubuntu" font-size="21" fill="#C9D2DC" text-anchor="middle">Cinnamon 6.x</text><rect x="512" y="268" width="125" height="40" rx="20.0" fill="#151A21" stroke="#ffffff1f" stroke-width="1"/><text x="574.5" y="295.56" font-family="Ubuntu" font-size="21" fill="#C9D2DC" text-anchor="middle">Dual GPU</text><rect x="649" y="268" width="134" height="40" rx="20.0" fill="#151A21" stroke="#ffffff1f" stroke-width="1"/><text x="716.0" y="295.56" font-family="Ubuntu" font-size="21" fill="#C9D2DC" text-anchor="middle">Pure Cairo</text><rect x="795" y="268" width="107" height="40" rx="20.0" fill="#151A21" stroke="#ffffff1f" stroke-width="1"/><text x="848.5" y="295.56" font-family="Ubuntu" font-size="21" fill="#C9D2DC" text-anchor="middle">GPL-3.0</text>
+</svg>
