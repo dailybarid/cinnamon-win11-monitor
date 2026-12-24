@@ -7,6 +7,7 @@ const Clutter = imports.gi.Clutter;
 const GLib = imports.gi.GLib;
 const Gio = imports.gi.Gio;
 const Util = imports.misc.util;
+const Main = imports.ui.main;
 
 const UUID = 'win11-monitor@mikl';
 const AppletMeta = (imports.ui.appletManager.appletMeta || {})[UUID] || {};
@@ -213,13 +214,50 @@ var MonitorApplet = class MonitorApplet extends Applet.Applet {
                  labelSize: fonts.labelSize, valueSize: fonts.valueSize };
     }
 
+    // Distributions move these around: Mint 27 stopped shipping gnome-system-monitor
+    // entirely. Never launch a command whose binary is missing -- fall back to one that
+    // is installed, and say so instead of failing silently.
+    _resolveLaunch(preferred, fallbacks) {
+        const tried = [];
+        const cands = [];
+        if (preferred && preferred.trim()) cands.push(preferred.trim());
+        cands.push(...fallbacks);
+        for (let i = 0; i < cands.length; i++) {
+            const cmd = cands[i];
+            const bin = cmd.split(/\s+/)[0];
+            tried.push(bin);
+            if (GLib.find_program_in_path(bin)) return { cmd: cmd, tried: tried };
+        }
+        return { cmd: null, tried: tried };
+    }
+
     _launchMonitor(key) {
         const isGpu = key.indexOf('gpu') === 0;
-        let cmd = isGpu ? (this.gpu_click_command || 'nvtop')
-                        : (this.click_command || 'gnome-system-monitor');
-        if (!cmd || !cmd.trim()) { mlog('launch skipped: empty command for ' + key); return; }
-        mlog('launch ' + key + ' -> ' + cmd);
-        try { Util.spawnCommandLine(cmd); }
+        const preferred = isGpu ? (this.gpu_click_command || 'nvtop')
+                                : (this.click_command || 'gnome-system-monitor');
+        const gui = ['gnome-system-monitor', 'missioncenter', 'plasma-systemmonitor',
+                     'mate-system-monitor', 'ksysguard', 'gnome-usage'];
+        const fallbacks = isGpu ? ['x-terminal-emulator -e nvtop'].concat(gui) : gui;
+        // a terminal fallback beats nothing when no GUI monitor is installed
+        if (GLib.find_program_in_path('x-terminal-emulator')) {
+            if (GLib.find_program_in_path('btop')) fallbacks.push('x-terminal-emulator -e btop');
+            else if (GLib.find_program_in_path('htop')) fallbacks.push('x-terminal-emulator -e htop');
+        }
+        const r = this._resolveLaunch(preferred, fallbacks);
+        if (!r.cmd) {
+            mlog('launch failed for ' + key + ', nothing found among: ' + r.tried.join(', '));
+            try {
+                Main.notify('System monitor not found',
+                            'None of these are installed: ' + r.tried.join(', ') +
+                            '. Install one (sudo apt install gnome-system-monitor) or set ' +
+                            '"Click actions" in this applet\'s settings.');
+            } catch (e) {}
+            return;
+        }
+        if (r.tried[0] !== r.cmd.split(/\s+/)[0])
+            mlog('fallback for ' + key + ': ' + r.cmd + ' (configured: ' + preferred + ')');
+        else mlog('launch ' + key + ' -> ' + r.cmd);
+        try { Util.spawnCommandLine(r.cmd); }
         catch (e) { mlog('launch failed: ' + e); }
     }
 

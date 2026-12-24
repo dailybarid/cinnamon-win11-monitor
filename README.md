@@ -30,7 +30,9 @@ any scale — including 2× HiDPI panels.
   swap, then a block per GPU with utilisation + VRAM bars, temp and wattage, and the top processes
   by CPU. Middle-click pins it so it stays put while you read it.
 - **Click to dig deeper** — left-click a CPU/MEM tile to open your system monitor, a GPU tile to
-  open `nvtop`. Both commands are configurable, so you can point them anywhere.
+  open `nvtop`. Both commands are configurable; if the configured one is not installed (Linux Mint
+  27 dropped `gnome-system-monitor`) the applet falls back to whichever monitor you do have, and
+  tells you when there is none instead of silently doing nothing.
 - **Configurable type** — separate font sizes for the tile title and the percentage value.
 - **Nothing to install** — `/proc` plus one `nvidia-smi` stream. No build step, no library, no
   theme patching.
